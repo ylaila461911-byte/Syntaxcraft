@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syntaxcraft</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="welcome-header">
+        <h1>مرحباً بكم في Syntaxcraft</h1>
+        <p>منصتك الاحترافية لتعلم البرمجة وتطوير المهارات</p>
+    </header>
+
+    <div class="courses-container">
+
+        <div class="course-card">
+            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500" alt="أساسيات البرمجة">
+            <h3>كورس أساسيات البرمجة</h3>
+            <p>تعلم المفاهيم البرمجية الأساسية.</p>
+            <p class="price">السعر: 250 جنيه</p>
+            <button class="btn" onclick="showDetails('كورس أساسيات البرمجة', 'السعر: 250 جنيه', ['المتغيرات وأنواع البيانات', 'الشروط والدوال (If/Else)', 'الحلقات التكرارية (Loops)', 'حل المشكلات وتفكير الخوارزميات'])">عرض التفاصيل</button>
+        </div>
+
+        <div class="course-card">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500" alt="أولى بكالوريا">
+            <h3>كورس أولى بكالوريا</h3>
+            <p>شرح مخصص لمنهج البرمجة للصف الأول.</p>
+            <p class="price">السعر: 300 جنيه</p>
+            <button class="btn" onclick="showDetails('كورس أولى بكالوريا', 'السعر: 300 جنيه', ['مراجعة المنهج الوزاري كاملاً', 'حل التمارين والامتحانات السابقة', 'تطبيقات عملية بسيطة', 'متابعة دورية واختبارات'])">عرض التفاصيل</button>
+        </div>
+
+        <div class="course-card">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500" alt="ثانية بكالوريا">
+            <h3>كورس ثانية بكالوريا</h3>
+            <p>مراجعة شاملة وتطبيقات عملية.</p>
+            <p class="price">السعر: 350 جنيه</p>
+            <button class="btn" onclick="showDetails('كورس ثانية بكالوريا', 'السعر: 350 جنيه', ['التحضير للامتحانات النهائية', 'حل مسائل برمجية معقدة', 'مراجعة أفكار الاختبارات والتطبيقات', 'دعم مباشر مع المهندسة'])">عرض التفاصيل</button>
+        </div>
+
+        <div class="course-card">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500" alt="تطوير الويب">
+            <h3>كورس تطوير الويب</h3>
+            <p>تعلم إنشاء مواقع الويب.</p>
+            <p class="price">السعر: 700 كامل / 350 شهرياً</p>
+            <button class="btn" onclick="showDetails('كورس تطوير الويب', 'السعر: 700 كامل / 350 شهرياً', ['أساسيات هيكلة المواقع HTML5', 'تنسيق وتصميم الصفحات CSS3', 'إضافة التفاعلية باستخدام JavaScript', 'بناء مشروع موقع إلكتروني كامل'])">عرض التفاصيل</button>
+        </div>
+
+        <div class="course-card">
+            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=500" alt="Python">
+            <h3>كورس Python</h3>
+            <p>تعلم أساسيات لغة بايثون.</p>
+            <p class="price">السعر: 1200 كامل / 350 شهرياً</p>
+            <button class="btn" onclick="showDetails('كورس Python', 'السعر: 1200 كامل / 350 شهرياً', ['أساسيات لغة Python من الصفر', 'التعامل مع النصوص والقواعد', 'البرمجة كائنية التوجه (OOP)', 'بناء مشاريع برمجية حقيقية'])">عرض التفاصيل</button>
+        </div>
+
+        <div class="course-card">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500" alt="C++">
+            <h3>كورس C++</h3>
+            <p>فهم عميق للهياكل الخوارزمية.</p>
+            <p class="price">السعر: 1500 كامل / 400 شهرياً</p>
+            <button class="btn" onclick="showDetails('كورس C++', 'السعر: 1500 كامل / 400 شهرياً', ['أساسيات وتراكيب C++', 'إدارة الذاكرة والمؤشرات (Pointers)', 'البرمجة الكائنية OOP بالتفصيل', 'حل مشكلات خوارزمية متقدمة'])">عرض التفاصيل</button>
+        </div>
+
+    </div>
+
+    <!-- النافذة المنبثقة عرض التفاصيل -->
+    <div id="courseModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">اسم الكورس</h2>
+            <p id="modalPrice" class="price"></p>
+            <h4>محاور الكورس:</h4>
+            <ul id="modalTopics"></ul>
+            
+            <div class="payment-note">
+                📌 <strong>ملاحظة:</strong> يتم تفعيل المحتوى وتوفير المحاضرات مباشرة فور إتمام عملية الدفع وتأكيد الحجز عبر الواتساب.
+            </div>
+
+            <a id="whatsappBtn" href="#" target="_blank" class="subscribe-btn">حجز الكورس عبر الواتساب</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyC2kWsBsQ1pDOYRQ5FivWwYhW2hxBswgnY",
+    authDomain: "syntaxcraft-1f748.firebaseapp.com",
+    projectId: "syntaxcraft-1f748",
+    storageBucket: "syntaxcraft-1f748.firebasestorage.app",
+    messagingSenderId: "901989038549",
+    appId: "1:901989038549:web:905d0c96a2de96790a255c",
+    measurementId: "G-8WMTLSNR20"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+</body>
+</html>
